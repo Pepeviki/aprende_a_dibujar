@@ -122,7 +122,7 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--acc)}
 
 <div class="modal" id="modal">
  <div class="sheet">
-  <h2>Elige una plantilla</h2>
+  <h2 id="tplTitle">Elige una plantilla</h2>
   <p>Usa Rellenar para colorear cada zona de un toque. Puedes deshacer si cambias de idea.</p>
   <div class="grid" id="grid"></div>
   <button id="btnClose">Cerrar</button>
@@ -594,6 +594,7 @@ ids.forEach(id=>{
  b.onclick=()=>{pushUndo();cx.clearRect(0,0,W,H);tpl=id;redrawOutline();persist();$('modal').classList.remove('open')};
  $('grid').appendChild(b);
 });
+$('tplTitle').textContent='Elige una plantilla ('+(ids.length-1)+' disponibles)';
 $('btnTpl').onclick=()=>$('modal').classList.add('open');
 $('btnClose').onclick=()=>$('modal').classList.remove('open');
 $('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};
